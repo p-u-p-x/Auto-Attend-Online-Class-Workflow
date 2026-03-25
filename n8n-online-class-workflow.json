@@ -1,0 +1,132 @@
+{
+  "name": "n8n-online-class-workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2.1,
+      "position": [
+        -192,
+        144
+      ],
+      "id": "d026b548-6bb5-4d80-b1c1-4812084a7c1c",
+      "name": "Email Trigger (IMAP)",
+      "credentials": {
+        "imap": {
+          "id": "rKmo9GNbGf6sLVOD",
+          "name": "IMAP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.text || $json.textPlain || $json.html || $json.textHtml || \"\";\n\nconst linkMatch = text.match(/https?:\\/\\/[^\\s\"]+/);\n\nreturn [{\n  json: {\n    link: linkMatch ? linkMatch[0] : null,\n    raw: text\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16,
+        144
+      ],
+      "id": "57d712fe-6f71-4d04-8610-e3b5d6c05687",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "02ad2009-168d-4b98-bd2d-ad081c24e50d",
+              "leftValue": "={{$json[\"link\"]}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        144
+      ],
+      "id": "5af7190a-5239-4fa3-8133-4768703aa49f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { exec } = require('child_process');\n\nconst link = $json.link;\n\nif (!link) {\n  return [{ json: { link: null } }];\n}\n\n// 🔊 Alarm\nexec(`afplay -v 5 \"/Users/irfankhan/Downloads/mixkit-retro-game-emergency-alarm-1000.wav\"`);\n\nsetTimeout(() => {\n\n  let finalLink = link;\n\n  // force browser mode\n  if (link.includes(\"teams.microsoft.com\") && !link.includes(\"web=1\")) {\n    finalLink += (link.includes(\"?\") ? \"&\" : \"?\") + \"web=1\";\n  }\n\n  // ✅ OPEN IN CURRENT CHROME (IMPORTANT)\n  exec(`osascript -e 'tell application \"Google Chrome\" to open location \"${finalLink}\"'`);\n\n}, 1500);\n\nreturn [{ json: { link } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        432,
+        48
+      ],
+      "id": "6de1084c-a09d-4e99-baab-cc1cd791f6e5",
+      "name": "Code in JavaScript1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Email Trigger (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b30f973b-f72e-434d-9af4-173b6d63102f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d68bae3868819f6fda015ee2b3c4edc49fe936790ece5998d97e2119c87cf711"
+  },
+  "id": "GSWAwt30kCrRLlMh",
+  "tags": []
+}
