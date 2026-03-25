@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Teams Auto Join",
+  "version": "1.0",
+  "description": "Auto join Microsoft Teams meetings",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://teams.microsoft.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://teams.microsoft.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
