@@ -66,6 +66,7 @@ Auto-Attend-Online-Class-Workflow/
 │   ├── manifest.json                    # Chrome extension config
 │   └── content.js                       # Auto-join logic injected into class platform
 │
+├── mixkit-retro-game-emergency-alarm-1000.wav
 ├── package.json
 └── README.md
 ```
